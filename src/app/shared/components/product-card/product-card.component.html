@@ -1,0 +1,51 @@
+<form [formGroup]="productForm">
+  <div class="card h-100">
+    <div class="card-body d-flex flex-column">
+      <!-- Titre du produit -->
+      <h5 class="card-title">{{ product.productName }}</h5>
+
+      <!-- Catégorie du produit -->
+      <h6 class="card-subtitle mb-2 text-muted">catégorie: {{ product.category }}</h6>
+
+      <!-- Affichage du prix TTC -->
+      <p class="card-text">
+        Prix TTC : {{ totalPriceTTC | number: '1.2-2' }} €
+      </p>
+
+      <!-- Quantité disponible ou message indisponible -->
+      <div *ngIf="product.quantity > 0; else notAvailable" class="mb-2">
+        <p class="text-success">Quantité disponible : {{ product.quantity }}</p>
+      </div>
+      <ng-template #notAvailable>
+        <p class="text-danger">Non disponible</p>
+      </ng-template>
+
+      <!-- Section boutons et input de quantité -->
+      <div class="mt-auto">
+        <input
+          type="number"
+          class="form-control mb-2"
+          [name]="controlesNames.quantity"
+          [id]="controlesNames.quantity"
+          [formControlName]="controlesNames.quantity"
+          [attr.min]="1"
+          [attr.max]="product.quantity"
+          [disabled]="product.quantity === 0"
+        />
+
+        <!-- Bouton pour ajouter au panier -->
+        <button class="btn btn-primary w-100 mb-2"
+                (click)="onAddToCart()"
+                [disabled]="product.quantity === 0">
+          Ajouter au panier
+        </button>
+
+        <!-- Bouton pour consulter les détails -->
+        <button class="btn btn-outline-secondary w-100"
+                (click)="onViewDetails()">
+          Voir Détails
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

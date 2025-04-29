@@ -1,0 +1,64 @@
+<div class="container mt-5">
+  <h2>Votre panier</h2>
+
+  <!-- Redirection à l'accueil -->
+  <button class="btn btn-secondary mb-3" (click)="goBackToProducts()">Accueil</button>
+
+  <!-- Table d'affichage du panier -->
+  <table class="table table-bordered" *ngIf="cartItems?.length; else emptyCart">
+    <thead class="table-light">
+    <tr>
+      <th *ngFor="let column of columns"
+          [class]="column.classes"
+          scope="col">
+        <div class="d-flex">
+          <span> {{ column.label }} </span>
+        </div>
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of cartItems">
+      <td>{{ item.product.productName }}</td>
+      <td>
+        <input
+          type="number"
+          class="form-control form-control-sm text-center"
+          [min]="1"
+          [max]="item.product.quantity"
+          [value]="item.quantity"
+          (change)="onQuantityChange(item, $event)"
+        />
+      </td>
+      <td>{{ (calculateTaxes(item.product) * item.quantity) | number:'1.2-2' }} €</td>
+      <td>{{ (item.product.price * item.quantity) | number:'1.2-2' }} €</td>
+      <td>{{ ((item.product.price + calculateTaxes(item.product)) * item.quantity) | number:'1.2-2' }} €</td>
+      <td>
+        <button class="btn btn-outline-danger btn-sm" (click)="removeItem(item)">⊖</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Les totaux  -->
+  <div *ngIf="cartItems.length > 0" class="row justify-content-end">
+    <div class="col-md-4">
+      <div class="border p-2 mb-2 text-center">
+        <strong>TOTAL Taxes:</strong><br>
+        {{ totalTaxes | number: '1.2-2' }} €
+      </div>
+
+      <div class="border p-2 text-center">
+        <strong>TOTAL TTC:</strong><br>
+        {{ totalTTC | number: '1.2-2' }} €
+      </div>
+    </div>
+  </div>
+
+  <!-- Message d'alerte si panier vide -->
+  <ng-template #emptyCart>
+    <div class="alert alert-warning mt-4" role="alert">
+      Votre panier est vide.
+    </div>
+  </ng-template>
+</div>
